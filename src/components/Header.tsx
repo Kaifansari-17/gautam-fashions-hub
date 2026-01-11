@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ShoppingBag, Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,15 +10,21 @@ const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const { totalItems } = useCart();
+  const location = useLocation();
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Collections', href: '#collections' },
-    { name: 'Products', href: '#products' },
-    { name: 'Services', href: '#services' },
-    { name: 'Size Guide', href: '#size-guide' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/' },
+    { name: 'Products', href: '/products' },
+    { name: 'Gallery', href: '/gallery' },
+    { name: 'Services', href: '/#services' },
+    { name: 'Size Guide', href: '/#size-guide' },
+    { name: 'Contact', href: '/contact' },
   ];
+
+  const isActive = (href: string) => {
+    if (href === '/') return location.pathname === '/';
+    return location.pathname.startsWith(href.replace('/#', ''));
+  };
 
   return (
     <>
@@ -43,30 +50,32 @@ const Header: React.FC = () => {
         <div className="container py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <motion.a 
-              href="#home"
-              className="flex flex-col"
-              whileHover={{ scale: 1.02 }}
-            >
-              <span className="text-2xl md:text-3xl font-serif font-bold text-primary">
-                Mens Fashion
-              </span>
-              <span className="text-xs text-muted-foreground tracking-widest uppercase">
-                Traditional & Custom Tailoring
-              </span>
-            </motion.a>
+            <motion.div whileHover={{ scale: 1.02 }}>
+              <Link to="/" className="flex flex-col">
+                <span className="text-2xl md:text-3xl font-serif font-bold text-primary">
+                  Mens Fashion
+                </span>
+                <span className="text-xs text-muted-foreground tracking-widest uppercase">
+                  Traditional & Custom Tailoring
+                </span>
+              </Link>
+            </motion.div>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
-                  href={link.href}
-                  className="text-foreground hover:text-primary transition-colors font-medium relative group"
+                  to={link.href}
+                  className={`transition-colors font-medium relative group ${
+                    isActive(link.href) ? 'text-primary' : 'text-foreground hover:text-primary'
+                  }`}
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-                </a>
+                  <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent transition-all duration-300 ${
+                    isActive(link.href) ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`} />
+                </Link>
               ))}
             </nav>
 
@@ -114,14 +123,16 @@ const Header: React.FC = () => {
             >
               <div className="container py-4 flex flex-col gap-4">
                 {navLinks.map((link) => (
-                  <a
+                  <Link
                     key={link.name}
-                    href={link.href}
-                    className="text-foreground hover:text-primary py-2 border-b border-border last:border-0 font-medium"
+                    to={link.href}
+                    className={`py-2 border-b border-border last:border-0 font-medium ${
+                      isActive(link.href) ? 'text-primary' : 'text-foreground hover:text-primary'
+                    }`}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 ))}
                 <div className="flex flex-col gap-2 pt-4 text-sm text-muted-foreground">
                   <span className="flex items-center gap-2">
