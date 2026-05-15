@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import CategoriesSection from '@/components/CategoriesSection';
 import ProductsSection from '@/components/ProductsSection';
+import OffersBanner from '@/components/OffersBanner';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import GalleryPreview from '@/components/GalleryPreview';
 import ServicesSection from '@/components/ServicesSection';
@@ -20,6 +21,7 @@ const Index: React.FC = () => {
         <main>
           <HeroSection />
           <CategoriesSection />
+          <OffersBanner />
           <ProductsSection />
           <WhyChooseUs />
           <GalleryPreview />

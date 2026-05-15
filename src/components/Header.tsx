@@ -16,6 +16,7 @@ const Header: React.FC = () => {
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/products' },
     { name: 'Gallery', href: '/gallery' },
+    { name: 'Customize', href: '/customize' },
     { name: 'Services', href: '/#services' },
     { name: 'Size Guide', href: '/#size-guide' },
     { name: 'Contact', href: '/contact' },
